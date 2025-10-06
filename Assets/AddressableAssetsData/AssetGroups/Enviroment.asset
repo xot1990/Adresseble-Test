@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Enviroment
+  m_EditorClassIdentifier: 
+  m_GroupName: Enviroment
+  m_GUID: 46aa022bd882e3d4887a27b1ede66785
+  m_SerializeEntries:
+  - m_GUID: 10f2ab72d4215854cada819137b1f3cc
+    m_Address: Bushes
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2aeb97530b44cfe4e98f59a5bdeaee4a
+    m_Address: Cloud
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4fc99ad4d8357ee4f9cd03a9045812ce
+    m_Address: Bushes2
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7e2190139f286da4c99f0c52f45b7de7
+    m_Address: Flor
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7fa3aaf81df851941ad58c22b72b6df0
+    m_Address: Arch
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9d628c48f45242c429420baa99e6a33e
+    m_Address: CloudSmall
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b5a6f52ec95497144b17df4e44df0511
+    m_Address: House
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c48b6051c25c66b43a2d96d7a016498a
+    m_Address: CloudBig
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f7f58a9a21ffc9d438f40125fc9b317e
+    m_Address: Background
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: d6058a1c01bc1994eb98e4796f9bb6ab, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 63d4ff270871f3a4dba9167312dc27ae, type: 2}
+    - {fileID: 11400000, guid: 54da8753dd0122043b465f56a779a36a, type: 2}
