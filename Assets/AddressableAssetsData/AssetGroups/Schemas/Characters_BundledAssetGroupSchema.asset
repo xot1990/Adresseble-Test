@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Characters_BundledAssetGroupSchema
   m_EditorClassIdentifier: 
   m_Group: {fileID: 11400000, guid: d1c9f16e6ebb9444fa0820d831c71ad0, type: 2}
-  m_InternalBundleIdMode: 1
+  m_InternalBundleIdMode: 0
   m_Compression: 1
   m_IncludeAddressInCatalog: 1
   m_IncludeGUIDInCatalog: 1

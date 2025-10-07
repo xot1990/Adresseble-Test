@@ -27,6 +27,7 @@ public class SpriteCacheManager : MonoBehaviour
     
     public async Task<Sprite> LoadAndCacheSprite(string address)
     {
+        
         if (spriteCache.ContainsKey(address))
         {
             Debug.Log($"Sprite from cache: {address}");
@@ -43,7 +44,7 @@ public class SpriteCacheManager : MonoBehaviour
             {
                 spriteCache[address] = sprite;
                 handleCache[address] = handle;
-                Debug.Log($"✅ Sprite cached: {address}");
+                Debug.Log($"Sprite cached: {address}");
                 return sprite;
             }
         }

@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3817135018218765511}
   - component: {fileID: 4130472386820006445}
+  - component: {fileID: 282381591102328724}
   m_Layer: 0
   m_Name: View
   m_TagString: Untagged
@@ -87,6 +88,28 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!95 &282381591102328724
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 707229750581219750}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 945b86cd9c6ab9e4fa614d9f01455cdd, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &4680670882067160082
 GameObject:
   m_ObjectHideFlags: 0
@@ -96,6 +119,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5904811970649581125}
+  - component: {fileID: 5456319034265273467}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -119,3 +143,34 @@ Transform:
   - {fileID: 3817135018218765511}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5456319034265273467
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4680670882067160082}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f107a3179063c4c43b4b5664971a9afc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  idleAnimation:
+  - {fileID: -855298285791758126, guid: 66dbb0e41a0c1f244a53180296fc3293, type: 3}
+  - {fileID: 6937817954938267909, guid: 79ee9ddd09c921d48ac2c38285998d5e, type: 3}
+  - {fileID: -6470460504253458178, guid: adcd420e8047a214886539ee84cac8ca, type: 3}
+  - {fileID: -4178046375966092550, guid: 77e5afd3d01243d4db8fd4da962c8035, type: 3}
+  - {fileID: 4130640169021434097, guid: 35cc60272a1d10c4fb3bc33aa530a9c2, type: 3}
+  - {fileID: 3465286685962602723, guid: 765f77bc90fd79f47a67c4cededa27ac, type: 3}
+  - {fileID: 7028616704906629411, guid: dea39105d9b13f04e86bd97918061628, type: 3}
+  - {fileID: 8288426215254106694, guid: 1e08f0b2fadcc6142bc4775de525e5d0, type: 3}
+  runAnimation:
+  - {fileID: -855298285791758126, guid: 006530d3c5a5e9f4699635e977b89fe0, type: 3}
+  - {fileID: 6937817954938267909, guid: 8a3565fa0b952d44da1877be4477e909, type: 3}
+  - {fileID: -6470460504253458178, guid: d76f721c85aebd34f980ef6d3ed3a20d, type: 3}
+  - {fileID: -4178046375966092550, guid: f87f455846bee3742bc4bdde28be59cc, type: 3}
+  - {fileID: 4130640169021434097, guid: b43ebb10472d3f24cb43bb21722c4e2c, type: 3}
+  - {fileID: 3465286685962602723, guid: fb2e0d9be98b8d84d8cce89cd512597a, type: 3}
+  - {fileID: 7028616704906629411, guid: ba1575f726ba6e14ea1f7f4751b73e77, type: 3}
+  - {fileID: 8288426215254106694, guid: 0426c5cb8f48026418b64d164c55446d, type: 3}
+  - {fileID: 4113829005332862926, guid: a60418bf929ab76499d2492ae512b717, type: 3}

@@ -37,6 +37,8 @@ public class InitSceneLoader : MonoBehaviour
 
     private async Task LoadAndCacheEverything()
     {
+        SpriteCacheManager.Instance.ClearCache();
+        
         UpdateProgress(0, "Initializing...");
 
         await Task.Delay(TimeSpan.FromSeconds(1));

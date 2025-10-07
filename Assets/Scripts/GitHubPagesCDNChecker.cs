@@ -3,7 +3,7 @@ using System.Collections;
 
 public class GitHubPagesCDNChecker : MonoBehaviour
 {
-    private const string TEST_URL = "https://xot1990.github.io/addressables-cdn-demo/production/WebGL/catalog.bin";
+    private const string TEST_URL = "https://xot1990.github.io/addressables-cdn-demo/production/WebGL/catalog.json";
     
     [ContextMenu("Test CDN Connection")]
     public void TestCDNConnection()

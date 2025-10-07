@@ -11,12 +11,18 @@ public class CharacterController : MonoBehaviour
     {
         foreach (var sprite in idleAnimation)
         {
-            ReplaceSpriteTexture(sprite, SpriteCacheManager.Instance.GetCachedSprite("Idle/"+sprite.name).texture);
+            string nameS = sprite.name.Remove(sprite.name.Length - 2);
+            Debug.Log(nameS);
+            Debug.Log(SpriteCacheManager.Instance.GetCachedSprite("Idle/"+nameS+".png").texture);
+            ReplaceSpriteTexture(sprite, SpriteCacheManager.Instance.GetCachedSprite("Idle/"+nameS+".png").texture);
         }
         
         foreach (var sprite in runAnimation)
         {
-            ReplaceSpriteTexture(sprite, SpriteCacheManager.Instance.GetCachedSprite("Run/"+sprite.name).texture);
+            string nameS = sprite.name.Remove(sprite.name.Length - 2);
+            Debug.Log(nameS);
+            Debug.Log(SpriteCacheManager.Instance.GetCachedSprite("Run/"+nameS+".png").texture);
+            ReplaceSpriteTexture(sprite, SpriteCacheManager.Instance.GetCachedSprite("Run/"+nameS+".png").texture);
         }
     }
     
