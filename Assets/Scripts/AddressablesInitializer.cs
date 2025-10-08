@@ -1,8 +1,9 @@
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.UI;
-using System.Threading.Tasks;
+using Cysharp.Threading.Tasks;
 using UnityEngine.ResourceManagement.AsyncOperations;
+using UnityEngine.Networking;
 
 public class AddressablesInitializer : MonoBehaviour
 {
@@ -26,15 +27,22 @@ public class AddressablesInitializer : MonoBehaviour
         await Initialize();
     }
 
-    public async Task Initialize()
+    public async UniTask Initialize()
     {
-        if (IsInitialized) return;
+        if (IsInitialized)
+        {
+            Debug.Log("Addressables already initialized, skipping.");
+            return;
+        }
 
         ShowProgress(true);
         
         try
         {
+            float startTime = Time.realtimeSinceStartup;
             CDNAvailable = await CheckCDNAvailability();
+            float cdnCheckTime = Time.realtimeSinceStartup - startTime;
+            Debug.Log($"CDN availability check: Available={CDNAvailable}, Time={cdnCheckTime:F3}s");
             
             if (CDNAvailable)
             {
@@ -47,36 +55,47 @@ public class AddressablesInitializer : MonoBehaviour
         }
         catch (System.Exception e)
         {
-            Debug.LogError($"Initialization error: {e}");
+            Debug.LogError($"Addressables initialization failed: {e.Message}");
             ShowError(true);
         }
         finally
         {
             HideProgress();
+            LogLoadedAssets();
+            IsInitialized = true;
+            Debug.Log("Addressables initialization completed");
         }
-
-        IsInitialized = true;
-        Debug.Log("Addressables initialized");
     }
 
-    private async Task<bool> CheckCDNAvailability()
+    private async UniTask<bool> CheckCDNAvailability()
     {
         string testUrl = $"{cdnBaseUrl}/WebGL/catalog.json";
-        var webRequest = UnityEngine.Networking.UnityWebRequest.Get(testUrl);
+        var webRequest = UnityWebRequest.Get(testUrl);
+        float startTime = Time.realtimeSinceStartup;
         var operation = webRequest.SendWebRequest();
 
         while (!operation.isDone)
-            await Task.Yield();
+            await UniTask.Yield();
 
-        bool success = webRequest.result == UnityEngine.Networking.UnityWebRequest.Result.Success;
+        float loadTime = Time.realtimeSinceStartup - startTime;
+        bool success = webRequest.result == UnityWebRequest.Result.Success;
+        if (success)
+        {
+            Debug.Log($"CDN catalog loaded: URL={testUrl}, Size={webRequest.downloadedBytes} bytes, Time={loadTime:F3}s");
+        }
+        else
+        {
+            Debug.LogWarning($"CDN catalog check failed: URL={testUrl}, Time={loadTime:F3}s");
+        }
         webRequest.Dispose();
         
         return success;
     }
 
-    private async Task InitializeWithCDN()
+    private async UniTask InitializeWithCDN()
     {
         string remoteCatalogPath = $"{cdnBaseUrl}/WebGL/catalog.json";
+        float startTime = Time.realtimeSinceStartup;
         var operation = Addressables.LoadContentCatalogAsync(remoteCatalogPath, true);
         
         InitializeProgressBar();
@@ -84,29 +103,32 @@ public class AddressablesInitializer : MonoBehaviour
         while (!operation.IsDone)
         {
             UpdateProgress(operation.PercentComplete);
-            await Task.Yield();
+            await UniTask.Yield();
         }
         
+        float loadTime = Time.realtimeSinceStartup - startTime;
         if (operation.Status == AsyncOperationStatus.Succeeded)
         {
-            Debug.Log("Addressables loaded successfully from CDN");
+            Debug.Log($"CDN catalog initialized: Path={remoteCatalogPath}, Load Time={loadTime:F3}s");
             ShowSuccessLoader(true);
             this.gameObject.SetActive(false);
         }
         else
         {
-            Debug.LogError($"Failed to load Addressables: {operation.OperationException}");
+            Debug.LogError($"Failed to initialize CDN catalog: Path={remoteCatalogPath}, Error={operation.OperationException}, Time={loadTime:F3}s");
             ShowError(true);
         }
         
         operation.Release();
     }
     
-    private async Task InitializeLocal()
+    private async UniTask InitializeLocal()
     {
-        Debug.Log("CDN not available, using local Addressables");
+        float startTime = Time.realtimeSinceStartup;
         UpdateProgress(1f);
-        await Task.Yield();
+        await UniTask.Yield();
+        float loadTime = Time.realtimeSinceStartup - startTime;
+        Debug.Log($"Local Addressables initialized: Load Time={loadTime:F3}s");
         
         ShowSuccessLoader(true);
         this.gameObject.SetActive(false);
@@ -153,6 +175,17 @@ public class AddressablesInitializer : MonoBehaviour
         if (progressBar != null)
         {
             progressBar.value = progress;
+        }
+    }
+
+    private void LogLoadedAssets()
+    {
+        foreach (var locator in Addressables.ResourceLocators)
+        {
+            foreach (var key in locator.Keys)
+            {
+                Debug.Log($"Loaded Asset Key: {key}");
+            }
         }
     }
 }

@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.AddressableAssets;
-using System.Threading.Tasks;
 using TMPro;
 using UnityEngine.ResourceManagement.AsyncOperations;
-using UnityEngine.Serialization;
+using UnityEngine.ResourceManagement.ResourceProviders;
 
 public class InitSceneLoader : MonoBehaviour
 {
@@ -28,44 +28,64 @@ public class InitSceneLoader : MonoBehaviour
         "UI/exit", 
     };
     
-    private AsyncOperationHandle<UnityEngine.ResourceManagement.ResourceProviders.SceneInstance> sceneHandle;
+    private AsyncOperationHandle<SceneInstance> sceneHandle;
 
     private async void Start()
     {
         await LoadAndCacheEverything();
     }
 
-    private async Task LoadAndCacheEverything()
+    private async UniTask LoadAndCacheEverything()
     {
         SpriteCacheManager.Instance.ClearCache();
         
         UpdateProgress(0, "Initializing...");
 
-        await Task.Delay(TimeSpan.FromSeconds(1));
+        await UniTask.Delay(TimeSpan.FromSeconds(1));
         UpdateProgress(0.2f, "Caching sprites...");
+        
+        float startTime = Time.realtimeSinceStartup;
         await SpriteCacheManager.Instance.PreloadSprites(spritesToCache);
-        
-        await Task.Delay(TimeSpan.FromSeconds(1));
+        float spriteLoadTime = Time.realtimeSinceStartup - startTime;
+        Debug.Log($"Sprite assets loaded: Keys={string.Join(", ", spritesToCache)}, Load Time={spriteLoadTime:F3}s");
+
+        await UniTask.Delay(TimeSpan.FromSeconds(1));
         UpdateProgress(0.8f, "Loading scene...");
-        await PreloadMainScene();
         
+        startTime = Time.realtimeSinceStartup;
+        await PreloadMainScene();
+        float sceneLoadTime = Time.realtimeSinceStartup - startTime;
+        Debug.Log($"Scene loaded: Key={sceneKey}, Load Time={sceneLoadTime:F3}s");
+
         UpdateProgress(1f, "Complete!");
-        await Task.Delay(TimeSpan.FromSeconds(1));
+        await UniTask.Delay(TimeSpan.FromSeconds(1));
+        
+        if (!sceneHandle.IsValid() || sceneHandle.Status != AsyncOperationStatus.Succeeded)
+        {
+            Debug.LogError("sceneHandle is invalid or failed to load");
+            return;
+        }
+    
+        await sceneHandle.Result.ActivateAsync();
+        Debug.Log("Scene activated");
+        
+        // Log all loaded asset keys
+        LogLoadedAssets();
+        
         await sceneHandle.Result.ActivateAsync();
         UnityEngine.SceneManagement.SceneManager.UnloadSceneAsync(gameObject.scene);
     }
     
-    private async Task PreloadMainScene()
+    private async UniTask PreloadMainScene()
     {
-        if (sceneKey == null)
+        if (string.IsNullOrEmpty(sceneKey))
         {
-            Debug.LogError("mainSceneRef is not set!");
+            Debug.LogError("sceneKey is not set!");
             return;
         }
 
         try
         {
-            
             sceneHandle = Addressables.LoadSceneAsync(sceneKey, 
                 UnityEngine.SceneManagement.LoadSceneMode.Additive, 
                 false); 
@@ -89,5 +109,16 @@ public class InitSceneLoader : MonoBehaviour
         
         if (statusText != null)
             statusText.text = status;
+    }
+
+    private void LogLoadedAssets()
+    {
+        foreach (var locator in Addressables.ResourceLocators)
+        {
+            foreach (var key in locator.Keys)
+            {
+                Debug.Log($"Loaded Asset Key: {key}");
+            }
+        }
     }
 }

@@ -17,7 +17,7 @@ MonoBehaviour:
     serializedVersion: 2
     Hash: b74a4efbc4dab97e2eb2fdef4fc255af
   m_OptimizeCatalogSize: 0
-  m_BuildRemoteCatalog: 0
+  m_BuildRemoteCatalog: 1
   m_BundleLocalCatalog: 0
   m_CatalogRequestsTimeout: 0
   m_DisableCatalogUpdateOnStart: 0
@@ -46,9 +46,9 @@ MonoBehaviour:
   m_ContiguousBundles: 1
   m_StripUnityVersionFromBundleBuild: 0
   m_DisableVisibleSubAssetRepresentations: 0
-  m_BuiltInBundleNaming: 1
+  m_BuiltInBundleNaming: 2
   mBuiltInBundleCustomNaming: 
-  m_MonoScriptBundleNaming: 1
+  m_MonoScriptBundleNaming: 2
   m_CheckForContentUpdateRestrictionsOption: 0
   m_MonoScriptBundleCustomNaming: 
   m_RemoteCatalogBuildPath:
