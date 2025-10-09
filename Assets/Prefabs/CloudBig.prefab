@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 126442378559492812}
   - component: {fileID: 5719650243462092418}
+  - component: {fileID: 8865418109608916091}
   m_Layer: 0
   m_Name: CloudBig
   m_TagString: Untagged
@@ -76,7 +77,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 58e752826127b3b4ab8a4928b0ede444, type: 3}
+  m_Sprite: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -84,6 +85,19 @@ SpriteRenderer:
   m_Size: {x: 3.275862, y: 1.0344827}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 1
+--- !u!114 &8865418109608916091
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2355853763798462191}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b8407ce4305f4743b40ac060dee26f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Type: CloudBig

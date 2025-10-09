@@ -1088,15 +1088,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e7d230799f8727f41966616175d483f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  cloud: {fileID: 699585466669622126, guid: 680a81509685144499a3d5c7c15dacc0, type: 3}
-  cloudSmall: {fileID: 7434229495810759957, guid: bca7a917ebaf90f4ebb0a17d6ba18ba4, type: 3}
-  cloudBig: {fileID: 5719650243462092418, guid: f86d09c32dd0d0243a17b714b70c63b3, type: 3}
-  House: {fileID: 8921672852347008757, guid: ee4f974509088e04ebf58f1c8bdde453, type: 3}
-  Bushes: {fileID: 7737453057108656300, guid: 854d33ad4116b2b46817c1a130edb6e2, type: 3}
-  Bushes2: {fileID: 9016028465660141196, guid: 372ff44713541df4b9c9d9da55c7f6ae, type: 3}
-  Flour: {fileID: 4842856403848918278, guid: 1cd55eb5caf752945a51d86231afdacc, type: 3}
-  Arch: {fileID: 5607403246228682582, guid: c796555f2df0ac04f97c35452c5bcb1b, type: 3}
-  BackGround: {fileID: 7141057978627384024, guid: 42cf568b09a22214280a49457785e223, type: 3}
+  cloud: {fileID: 6200763504748686237, guid: 680a81509685144499a3d5c7c15dacc0, type: 3}
+  cloudSmall: {fileID: 5641087124604864855, guid: bca7a917ebaf90f4ebb0a17d6ba18ba4, type: 3}
+  cloudBig: {fileID: 2355853763798462191, guid: f86d09c32dd0d0243a17b714b70c63b3, type: 3}
+  House: {fileID: 7464734067753011526, guid: ee4f974509088e04ebf58f1c8bdde453, type: 3}
+  Bushes: {fileID: 6856237697788976578, guid: 854d33ad4116b2b46817c1a130edb6e2, type: 3}
+  Bushes2: {fileID: 7362333581836862123, guid: 372ff44713541df4b9c9d9da55c7f6ae, type: 3}
+  Flour: {fileID: 6780049789581799692, guid: 1cd55eb5caf752945a51d86231afdacc, type: 3}
+  Arch: {fileID: 1141174238881325924, guid: c796555f2df0ac04f97c35452c5bcb1b, type: 3}
+  BackGround: {fileID: 3155365086634164334, guid: 42cf568b09a22214280a49457785e223, type: 3}
+  Fence: {fileID: 3831322621564963822, guid: fe78e58e81fc34c4195610b0615bd788, type: 3}
   menu: {fileID: 1919160359}
 --- !u!4 &348875401
 Transform:
