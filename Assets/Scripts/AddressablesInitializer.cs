@@ -69,7 +69,7 @@ public class AddressablesInitializer : MonoBehaviour
 
     private async UniTask<bool> CheckCDNAvailability()
     {
-        string testUrl = $"{cdnBaseUrl}/WebGL/catalog.json";
+        string testUrl = $"{cdnBaseUrl}/WebGL/catalog_1.0.json";
         var webRequest = UnityWebRequest.Get(testUrl);
         float startTime = Time.realtimeSinceStartup;
         var operation = webRequest.SendWebRequest();
@@ -94,7 +94,7 @@ public class AddressablesInitializer : MonoBehaviour
 
     private async UniTask InitializeWithCDN()
     {
-        string remoteCatalogPath = $"{cdnBaseUrl}/WebGL/catalog.json";
+        string remoteCatalogPath = $"{cdnBaseUrl}/WebGL/catalog_1.0.json";
         float startTime = Time.realtimeSinceStartup;
         var operation = Addressables.LoadContentCatalogAsync(remoteCatalogPath, true);
         
